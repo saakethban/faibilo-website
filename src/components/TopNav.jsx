@@ -8,6 +8,7 @@ const LINKS = [
   { id: 'themes', label: 'Themes' },
   { id: 'screenshots', label: 'Screenshots' },
   { id: 'downloads', label: 'Downloads' },
+  { id: 'about', label: 'About' },
 ];
 
 export default function TopNav({ theme, onNavigateSection }) {
@@ -76,7 +77,7 @@ export default function TopNav({ theme, onNavigateSection }) {
               color: theme.accentText,
             }}
           >
-            Coming Soon
+            Download
           </button>
 
           <button

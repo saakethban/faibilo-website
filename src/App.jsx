@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronRight, Clock, Mail, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Clock, Download, Mail, ShieldCheck } from 'lucide-react';
 import TopNav from './components/TopNav';
 import WatchShowcase from './components/WatchShowcase';
 import LightboxModal from './components/LightboxModal';
+import AboutSaakethPage from './components/AboutSaakethPage';
 import {
   COMPANY,
   DOWNLOADS,
@@ -14,6 +15,9 @@ export default function App() {
   const [themeKey, setThemeKey] = useState('midnight');
   const [shotFilter, setShotFilter] = useState('All');
   const [lightboxItem, setLightboxItem] = useState(null);
+  const [page, setPage] = useState(() =>
+    window.location.hash === '#/saaketh' ? 'saaketh' : 'home'
+  );
 
   const theme = FAIBILO_THEMES[themeKey] || FAIBILO_THEMES.midnight;
 
@@ -22,6 +26,27 @@ export default function App() {
     root.style.setProperty('--f-bg', theme.bg);
     root.style.setProperty('--f-text', theme.text);
   }, [theme]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setPage(window.location.hash === '#/saaketh' ? 'saaketh' : 'home');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const openSaakethPage = () => {
+    window.location.hash = '#/saaketh';
+    setPage('saaketh');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const openHomePage = () => {
+    window.location.hash = '';
+    setPage('home');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
   const filteredScreenshots = useMemo(() => {
     if (shotFilter === 'All') return SCREENSHOTS;
@@ -36,6 +61,10 @@ export default function App() {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  if (page === 'saaketh') {
+    return <AboutSaakethPage theme={theme} onBack={openHomePage} />;
+  }
 
   return (
     <div
@@ -81,7 +110,7 @@ export default function App() {
                 className="px-6 py-3 rounded-full text-sm font-medium flex items-center gap-1 cursor-pointer f-transition"
                 style={{ backgroundColor: theme.surface, color: theme.text }}
               >
-                <span>Downloads â€” Coming Soon</span>
+                <span>Downloads</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
@@ -180,7 +209,7 @@ export default function App() {
                   className="inline-block text-[11px] font-semibold uppercase tracking-widest"
                   style={{ color: theme.accent }}
                 >
-                  Windows PC &middot; Microsoft Store Coming Soon
+                  Windows PC &middot; Available on Microsoft Store
                 </span>
                 <h3 className="text-2xl sm:text-4xl font-bold tracking-tight" style={{ color: theme.text }}>
                   Faibilo for Windows
@@ -189,15 +218,16 @@ export default function App() {
                   Powered by Chromium 149 with Floating and Standard layouts, Quick Side Apps, fullscreen video, and native save dialogs.
                 </p>
                 <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => scrollToId('downloads')}
-                    className="text-sm font-medium inline-flex items-center gap-1 hover:underline cursor-pointer"
+                  <a
+                    href="https://apps.microsoft.com/detail/9N385NHN9DBS?hl=en-us&gl=IN&ocid=pdpshare"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-medium inline-flex items-center gap-1 hover:underline"
                     style={{ color: theme.accent }}
                   >
-                    <span>Microsoft Store â€” Coming Soon</span>
+                    <span>Download on Microsoft Store</span>
                     <ChevronRight className="w-4 h-4" />
-                  </button>
+                  </a>
                 </div>
               </div>
 
@@ -321,7 +351,11 @@ export default function App() {
             >
               {['All', 'Android', 'Windows PC'].map((tab) => {
                 const active = shotFilter === tab;
-                return (
+                if (page === 'saaketh') {
+    return <AboutSaakethPage theme={theme} onBack={openHomePage} />;
+  }
+
+  return (
                   <button
                     key={tab}
                     type="button"
@@ -371,7 +405,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. Downloads â€” Coming Soon */}
+        {/* 6. Downloads */}
         <section id="downloads" className="max-w-[1000px] mx-auto px-5 scroll-mt-16 space-y-8 text-center">
           <div className="space-y-3">
             <p
@@ -381,10 +415,10 @@ export default function App() {
               Downloads
             </p>
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight" style={{ color: theme.text }}>
-              Coming soon to your devices.
+              Get Faibilo on your devices.
             </h2>
             <p className="text-base sm:text-lg max-w-xl mx-auto" style={{ color: theme.muted }}>
-              Store releases for Google Play and Microsoft Store are in final review.
+              Available now on Microsoft Store for Windows PC. Google Play for Android is coming soon.
             </p>
           </div>
 
@@ -412,15 +446,28 @@ export default function App() {
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    disabled
-                    className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-not-allowed f-transition"
-                    style={{ backgroundColor: theme.card, color: theme.accent }}
-                  >
-                    <Clock className="w-4 h-4" />
-                    <span>{dl.storeName} â€” Coming Soon</span>
-                  </button>
+                  {dl.url ? (
+                    <a
+                      href={dl.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 f-transition"
+                      style={{ backgroundColor: theme.accent, color: theme.accentText }}
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Download on {dl.storeName}</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-not-allowed f-transition"
+                      style={{ backgroundColor: theme.card, color: theme.accent }}
+                    >
+                      <Clock className="w-4 h-4" />
+                      <span>{dl.storeName} &mdash; Coming Soon</span>
+                    </button>
+                  )}
 
                   <a
                     href={COMPANY.legalUrl}
@@ -435,6 +482,103 @@ export default function App() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* 7. About Faibilo & Saaketh */}
+        <section id="about" className="max-w-[1000px] mx-auto px-5 scroll-mt-16 space-y-8">
+          <div className="text-center space-y-3">
+            <p
+              className="text-xs font-semibold uppercase tracking-[0.2em]"
+              style={{ color: theme.accent }}
+            >
+              About
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight" style={{ color: theme.text }}>
+              Built independently, privacy-first.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <article
+              className="rounded-3xl p-7 sm:p-8 space-y-3 f-transition"
+              style={{ backgroundColor: theme.surface }}
+            >
+              <p
+                className="text-[11px] font-semibold uppercase tracking-widest"
+                style={{ color: theme.accent }}
+              >
+                The Browser
+              </p>
+              <h3 className="text-2xl font-bold tracking-tight" style={{ color: theme.text }}>
+                About Faibilo
+              </h3>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: theme.muted }}>
+                Faibilo is a privacy-focused web browser crafted for Android and Windows PC. It brings together an adaptive glassmorphism interface, automatic Ad &amp; Tracker Shields, strict Private Tabs, live customizable themes, and optional 100% local AI through Faibilo Companion&mdash;with zero analytics, zero accounts, and zero cloud prompt tracking.
+              </p>
+            </article>
+
+            <article
+              className="rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-5 f-transition"
+              style={{ backgroundColor: theme.surface }}
+            >
+              <div className="space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <img
+                    src={COMPANY.photo}
+                    alt="Bhimanojula Saaketh"
+                    className="w-14 h-14 rounded-2xl object-cover shrink-0"
+                  />
+                  <div>
+                    <p
+                      className="text-[11px] font-semibold uppercase tracking-widest"
+                      style={{ color: theme.accent }}
+                    >
+                      The Creator &middot; {COMPANY.location}
+                    </p>
+                    <h3 className="text-2xl font-bold tracking-tight" style={{ color: theme.text }}>
+                      About Saaketh
+                    </h3>
+                  </div>
+                </div>
+                <p className="text-sm sm:text-base leading-relaxed" style={{ color: theme.muted }}>
+                  Hi, I&apos;m <span style={{ color: theme.text, fontWeight: 600 }}>Bhimanojula Saaketh</span>{' '}
+                  (also called <span style={{ color: theme.text, fontWeight: 600 }}>Raghavendra</span>), an indie
+                  developer from Kothagudem, Telangana, India. Tired of routine, look-alike browser UIs, I built
+                  Faibilo to make browsing expressive, private, and powered by local AI.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={openSaakethPage}
+                  className="px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer f-transition"
+                  style={{ backgroundColor: theme.accent, color: theme.accentText }}
+                >
+                  <span>Wanna know more</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 f-transition"
+                  style={{ backgroundColor: theme.card, color: theme.text }}
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Contact Saaketh</span>
+                </a>
+                <a
+                  href={COMPANY.legalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium inline-flex items-center gap-1 hover:underline"
+                  style={{ color: theme.accent }}
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Privacy &amp; Terms</span>
+                </a>
+              </div>
+            </article>
           </div>
         </section>
       </main>
