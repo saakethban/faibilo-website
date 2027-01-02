@@ -560,12 +560,30 @@ export default function App() {
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
                 <a
+                  href={COMPANY.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 f-transition"
+                  style={{ backgroundColor: theme.card, color: theme.text }}
+                >
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={COMPANY.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 f-transition"
+                  style={{ backgroundColor: theme.card, color: theme.text }}
+                >
+                  <span>X ({COMPANY.xHandle})</span>
+                </a>
+                <a
                   href={`mailto:${COMPANY.email}`}
-                  className="px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 f-transition"
+                  className="px-3.5 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5 f-transition"
                   style={{ backgroundColor: theme.card, color: theme.text }}
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Contact Saaketh</span>
+                  <span>Contact</span>
                 </a>
                 <a
                   href={COMPANY.legalUrl}

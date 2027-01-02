@@ -17,5 +17,7 @@ Includes Carbon, Glass, Indigo, Midnight, Forest, Sunrise, and Private themes wi
 - **Role**: Independent Developer & Publisher (Faibilo)
 - **Location**: Kothagudem, Telangana, India
 - **Story**: Built Faibilo out of frustration with routine, repetitive browser UIs.
+- **Instagram**: https://www.instagram.com/_raghavendra.sri_/ (@_raghavendra.sri_)
+- **X (Twitter)**: https://x.com/saakethb (@saakethb)
 - **Contact**: raghavendrabhimanojula@gmail.com
 - **Privacy Policy & Terms**: https://saakethban.github.io/faibilo-leagel/

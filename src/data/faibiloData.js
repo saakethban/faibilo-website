@@ -7,6 +7,10 @@ export const COMPANY = {
   location: 'Kothagudem, Telangana, India',
   photo: './media/saaketh.webp',
   email: 'raghavendrabhimanojula@gmail.com',
+  instagram: 'https://www.instagram.com/_raghavendra.sri_/',
+  instagramHandle: '@_raghavendra.sri_',
+  x: 'https://x.com/saakethb',
+  xHandle: '@saakethb',
   legalUrl: 'https://saakethban.github.io/faibilo-leagel/',
   license: 'All Rights Reserved',
 };

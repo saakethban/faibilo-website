@@ -44,6 +44,20 @@ const PROJECTS = [
   },
 ];
 
+const InstagramGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
+const XGlyph = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
 export default function AboutSaakethPage({ theme, onBack }) {
   return (
     <div
@@ -142,9 +156,29 @@ export default function AboutSaakethPage({ theme, onBack }) {
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
-                href={`mailto:${COMPANY.email}`}
-                className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 f-transition"
+                href={COMPANY.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 f-transition"
                 style={{ backgroundColor: theme.accent, color: theme.accentText }}
+              >
+                <InstagramGlyph />
+                <span>{COMPANY.instagramHandle}</span>
+              </a>
+              <a
+                href={COMPANY.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-2 f-transition"
+                style={{ backgroundColor: theme.card, color: theme.text }}
+              >
+                <XGlyph />
+                <span>{COMPANY.xHandle}</span>
+              </a>
+              <a
+                href={`mailto:${COMPANY.email}`}
+                className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-2 f-transition"
+                style={{ backgroundColor: theme.card, color: theme.text }}
               >
                 <Mail className="w-4 h-4" />
                 <span>Get in Touch</span>
@@ -153,8 +187,8 @@ export default function AboutSaakethPage({ theme, onBack }) {
                 href={COMPANY.legalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-2 f-transition"
-                style={{ backgroundColor: theme.card, color: theme.text }}
+                className="px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-2 f-transition"
+                style={{ backgroundColor: theme.card, color: theme.muted }}
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>Privacy &amp; Terms</span>
