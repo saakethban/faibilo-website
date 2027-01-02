@@ -4,10 +4,131 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Faibilo — Privacy-First Browser &amp; On-Device AI</title>
+    <meta
+      name="description"
+      content="Faibilo is a privacy-first browser for Windows PC and Android with adaptive glassmorphism themes, built-in Ad &amp; Tracker Shields, and 100% on-device Companion AI. Available now on Microsoft Store."
+    />
+    <meta name="author" content="Bhimanojula Saaketh" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://faibilo.gamergoats.online/" />
     <link rel="icon" type="image/png" href="./media/logo-carbon.png" />
+
+    <!-- Open Graph / Social Link Previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Faibilo" />
+    <meta property="og:url" content="https://faibilo.gamergoats.online/" />
+    <meta property="og:title" content="Faibilo — Privacy-First Browser &amp; On-Device AI" />
+    <meta
+      property="og:description"
+      content="Private by design. Built for Windows PC and Android by Bhimanojula Saaketh with floating glass UI, live themes, and 100% local AI."
+    />
+    <meta property="og:image" content="https://faibilo.gamergoats.online/media/pc-floating.jpg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Faibilo — Privacy-First Browser &amp; On-Device AI" />
+    <meta
+      name="twitter:description"
+      content="Private by design. Built for Windows PC and Android with floating glass UI, live themes, and 100% offline local AI."
+    />
+    <meta name="twitter:image" content="https://faibilo.gamergoats.online/media/pc-floating.jpg" />
+
+    <!-- Structured Data for Search Engines & Link Readers -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Faibilo Browser",
+            "operatingSystem": "Windows 10, Windows 11, Android",
+            "applicationCategory": "BrowserApplication",
+            "url": "https://faibilo.gamergoats.online/",
+            "downloadUrl": "https://apps.microsoft.com/detail/9N385NHN9DBS?hl=en-us&gl=IN&ocid=pdpshare",
+            "description": "Privacy-first browser with floating glassmorphism UI, live themes, Ad & Tracker Shields, Private Tabs, and optional 100% on-device Companion AI (Gemma 3 1B and SmolLM2 360M via llama.cpp).",
+            "author": {
+              "@type": "Person",
+              "name": "Bhimanojula Saaketh",
+              "alternateName": "Raghavendra",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Kothagudem",
+                "addressRegion": "Telangana",
+                "addressCountry": "IN"
+              }
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  <body class="antialiased">
-    <div id="root"></div>
+  <body class="antialiased" style="background-color:#0B1020;color:#F2F6FF;">
+    <div id="root">
+      <!-- Semantic static snapshot for crawlers, AI link readers, and non-JS clients; replaced cleanly when React mounts -->
+      <main style="max-width:960px;margin:0 auto;padding:48px 20px;line-height:1.6;">
+        <header>
+          <h1>Faibilo Browser</h1>
+          <p>Private by design. Built for Android and Windows PC with 100% on-device AI.</p>
+        </header>
+
+        <section>
+          <h2>Featured Apps</h2>
+          <article>
+            <h3>Faibilo for Windows (Available on Microsoft Store)</h3>
+            <p>
+              Version v2.2.2 for Windows 10 / 11 (x64), powered by Chromium 149 (CEF) with Floating
+              Glass and Standard layouts, Quick Side Apps, fullscreen video, and native save dialogs.
+            </p>
+            <p>
+              <a href="https://apps.microsoft.com/detail/9N385NHN9DBS?hl=en-us&amp;gl=IN&amp;ocid=pdpshare" style="color:#7AA7FF;">
+                Download Faibilo Browser on Microsoft Store
+              </a>
+            </p>
+          </article>
+
+          <article>
+            <h3>Faibilo for Android (Google Play — Coming Soon)</h3>
+            <p>
+              Version v2.2.6 for Android 8.0+ (ARM64 / x64) featuring an auto-hiding glass dock,
+              Standard layout mode, drag-to-switch quick tabs, built-in Ad &amp; Tracker Shields,
+              and Private Tabs isolated from local history.
+            </p>
+          </article>
+        </section>
+
+        <section>
+          <h2>Faibilo Companion AI (100% Local)</h2>
+          <p>
+            Optionally download open-weight GGUF models—Google Gemma 3 1B Instruct or
+            HuggingFaceTB SmolLM2 360M Instruct—and run AI chat and summaries locally through
+            llama.cpp. Zero accounts, zero API keys, and no prompts leave your device.
+          </p>
+        </section>
+
+        <section>
+          <h2>Adaptive Theme Engine</h2>
+          <p>
+            Switch live across Carbon, Glass, Indigo, Midnight, Forest, Sunrise, and Private
+            palettes with synchronized alpine horizon backdrops and matching app emblems.
+          </p>
+        </section>
+
+        <section>
+          <h2>About Faibilo &amp; Bhimanojula Saaketh</h2>
+          <p>
+            Faibilo is independently designed, built, and published by Bhimanojula Saaketh (also
+            known as Raghavendra), an indie developer from Kothagudem, Telangana, India. Tired of
+            routine, look-alike browser UIs, Saaketh created Faibilo to make everyday browsing
+            expressive, privacy-first, and powered by local AI.
+          </p>
+          <p>
+            Contact: <a href="mailto:raghavendrabhimanojula@gmail.com" style="color:#7AA7FF;">raghavendrabhimanojula@gmail.com</a>
+            &middot;
+            <a href="https://saakethban.github.io/faibilo-leagel/" style="color:#7AA7FF;">Privacy Policy &amp; Terms</a>
+          </p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

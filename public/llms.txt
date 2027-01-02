@@ -1,0 +1,21 @@
+# Faibilo Browser
+
+> Privacy-first web browser for Windows PC and Android with adaptive glassmorphism themes, built-in Ad & Tracker Shields, and 100% on-device AI.
+
+Website: https://faibilo.gamergoats.online/
+
+## Products
+- **Faibilo for Windows PC (v2.2.2)**: Released on Microsoft Store (https://apps.microsoft.com/detail/9N385NHN9DBS?hl=en-us&gl=IN&ocid=pdpshare). Built on Chromium 149 (CEF) for Windows 10/11 (x64) with Floating Glass and Standard layouts, Quick Side Apps, fullscreen video, and native save dialogs.
+- **Faibilo for Android (v2.2.6)**: Coming soon to Google Play. Built for Android 8.0+ (ARM64/x64) with an auto-hiding floating dock, Standard layout mode, built-in Ad & Tracker Shields, and strict Private Tabs.
+- **Faibilo Companion AI**: Optional 100% offline local AI powered by `llama.cpp`, supporting Google Gemma 3 1B Instruct and HuggingFaceTB SmolLM2 360M Instruct GGUF models with zero cloud prompt logging.
+
+## Themes
+Includes Carbon, Glass, Indigo, Midnight, Forest, Sunrise, and Private themes with synchronized backdrops and dynamic app icons.
+
+## Developer & Publisher
+- **Name**: Bhimanojula Saaketh (also known as Raghavendra)
+- **Role**: Independent Developer & Publisher (Faibilo)
+- **Location**: Kothagudem, Telangana, India
+- **Story**: Built Faibilo out of frustration with routine, repetitive browser UIs.
+- **Contact**: raghavendrabhimanojula@gmail.com
+- **Privacy Policy & Terms**: https://saakethban.github.io/faibilo-leagel/
